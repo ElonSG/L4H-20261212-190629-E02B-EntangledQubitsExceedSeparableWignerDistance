@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An $n$-qubit density matrix is positive semidefinite and has trace one on $(\\mathbb{C}^2)^{\\otimes n}$. Fully separable states are convex mixtures of tensor products of $n$ single-qubit density matrices. Here an entangled state means one outside that convex hull.",
+      "id": "density",
+      "lean_fragment": "def WignerMaximum.IsDensity {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : Matrix ι ι ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $n$-qubit density matrix is positive semidefinite and has trace one on $(\\mathbb{C}^2)^{\\otimes n}$. Fully separable states are convex mixtures of tensor products of $n$ single-qubit density matrices. Here an entangled state means one outside that convex hull.",
+      "id": "separability",
+      "lean_fragment": "noncomputable def WignerMaximum.tensor {n : ℕ} (factors : Fin n → QubitMatrix) : StateMatrix n :=\n  fun x y => ∏ k : Fin n, factors k (x k) (y k)\n\ndef WignerMaximum.FullySeparable (n : ℕ) : Set (StateMatrix n) :=\n  convexHull ℝ {ρ | ∃ factors : Fin n → QubitMatrix,\n    (∀ k, WignerMaximum.IsDensity (factors k)) ∧ ρ = WignerMaximum.tensor factors}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $\\alpha=(\\alpha_1,\\ldots,\\alpha_n)$, set $A_\\alpha=\\bigotimes_{j=1}^n A_{\\alpha_j}$ and $W_\\rho(\\alpha)=2^{-n}\\operatorname{Tr}(\\rho A_\\alpha)$. The $\\ell^1$ norm sums absolute values over all phase points. A pure Pauli stabilizer state is the normalized rank-one projector onto the common $+1$ eigenspace of an abelian subgroup of order $2^n$ of the $n$-qubit Pauli group. Pauli group elements are tensor products of $I,X,Y,Z$ with a scalar phase in $\\{1,-1,i,-i\\}$. The free Wigner polytope includes the Wigner functions of entangled stabilizer states.",
+      "id": "pauli-group",
+      "lean_fragment": "inductive WignerMaximum.Pauli\n  | I | X | Y | Z\n\ndef WignerMaximum.pauliX : QubitMatrix := !![0, 1; 1, 0]\ndef WignerMaximum.pauliZ : QubitMatrix := !![1, 0; 0, -1]\n\nnoncomputable def WignerMaximum.pauliMatrix : WignerMaximum.Pauli → QubitMatrix\n  | .I => 1\n  | .X => WignerMaximum.pauliX\n  | .Y => Complex.I • (WignerMaximum.pauliX * WignerMaximum.pauliZ)\n  | .Z => WignerMaximum.pauliZ\n\ndef WignerMaximum.pauliGroup (n : ℕ) : Set (StateMatrix n) :=\n  {P | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ),\n    ∃ word : Fin n → WignerMaximum.Pauli,\n      P = c • WignerMaximum.tensor (fun k => WignerMaximum.pauliMatrix (word k))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $\\alpha=(\\alpha_1,\\ldots,\\alpha_n)$, set $A_\\alpha=\\bigotimes_{j=1}^n A_{\\alpha_j}$ and $W_\\rho(\\alpha)=2^{-n}\\operatorname{Tr}(\\rho A_\\alpha)$. The $\\ell^1$ norm sums absolute values over all phase points. A pure Pauli stabilizer state is the normalized rank-one projector onto the common $+1$ eigenspace of an abelian subgroup of order $2^n$ of the $n$-qubit Pauli group. Pauli group elements are tensor products of $I,X,Y,Z$ with a scalar phase in $\\{1,-1,i,-i\\}$. The free Wigner polytope includes the Wigner functions of entangled stabilizer states.",
+      "id": "stabilizer",
+      "lean_fragment": "def WignerMaximum.Stab (n : ℕ) : Set (StateMatrix n) :=\n  {ρ | ∃ (S : Subgroup (Matrix.unitaryGroup (BasisIndex n) ℂ)) (ψ : BasisIndex n → ℂ),\n    (∀ g : S, (g.val.val : StateMatrix n) ∈ WignerMaximum.pauliGroup n) ∧\n    Nat.card S = 2 ^ n ∧\n    (∀ g h : S, g * h = h * g) ∧\n    (∑ i, ‖ψ i‖ ^ 2) = 1 ∧\n    (∀ v : BasisIndex n → ℂ,\n      (∀ g : S, Matrix.mulVec (g.val.val : StateMatrix n) v = v) ↔\n        ∃ c : ℂ, v = c • ψ) ∧\n    ρ = Matrix.vecMulVec ψ (star ψ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $q,p\\in\\mathbb{F}_2$, set\n$$\nA_{q,p}=\\tfrac12\\bigl(I+(-1)^pX+(-1)^{q+p}Y+(-1)^qZ\\bigr).\n$$",
+      "id": "phase-point-operator",
+      "lean_fragment": "noncomputable def WignerMaximum.phasePoint (a : PhasePoint) : QubitMatrix :=\n  (1 / 2 : ℂ) • (1 + ((-1 : ℂ) ^ (a.2 : ℕ)) • WignerMaximum.pauliMatrix .X +\n    ((-1 : ℂ) ^ ((a.1 : ℕ) + (a.2 : ℕ))) • WignerMaximum.pauliMatrix .Y +\n    ((-1 : ℂ) ^ (a.1 : ℕ)) • WignerMaximum.pauliMatrix .Z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $\\alpha=(\\alpha_1,\\ldots,\\alpha_n)$, set $A_\\alpha=\\bigotimes_{j=1}^n A_{\\alpha_j}$ and $W_\\rho(\\alpha)=2^{-n}\\operatorname{Tr}(\\rho A_\\alpha)$. The $\\ell^1$ norm sums absolute values over all phase points. A pure Pauli stabilizer state is the normalized rank-one projector onto the common $+1$ eigenspace of an abelian subgroup of order $2^n$ of the $n$-qubit Pauli group. Pauli group elements are tensor products of $I,X,Y,Z$ with a scalar phase in $\\{1,-1,i,-i\\}$. The free Wigner polytope includes the Wigner functions of entangled stabilizer states.",
+      "id": "wigner-transform",
+      "lean_fragment": "noncomputable def WignerMaximum.Wigner {n : ℕ} (ρ : StateMatrix n)\n    (α : Fin n → PhasePoint) : ℝ :=\n  (ρ * WignerMaximum.tensor (fun k => WignerMaximum.phasePoint (α k))).trace.re /\n    (2 : ℝ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the fixed Wootters product frame. For each $n\\ge 2$, let $C_n(\\rho)$ be the $\\ell^1$ distance of the Wigner function of an $n$-qubit density matrix $\\rho$ to the convex hull of the Wigner functions of all pure $n$-qubit Pauli stabilizer states. The maximum of $C_n$ among fully separable states is",
+      "id": "distance",
+      "lean_fragment": "def WignerMaximum.Wfree (n : ℕ) : Set ((Fin n → PhasePoint) → ℝ) :=\n  convexHull ℝ (WignerMaximum.Wigner '' WignerMaximum.Stab n)\n\nnoncomputable def WignerMaximum.distance {n : ℕ} (ρ : StateMatrix n) : ℝ :=\n  Metric.infDist (WithLp.toLp 1 (WignerMaximum.Wigner ρ))\n    (WithLp.toLp 1 '' WignerMaximum.Wfree n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nB_n=\\left(\\frac{1+\\sqrt{3}}{2}\\right)^n-1.\n$$",
+      "id": "separable-threshold",
+      "lean_fragment": "noncomputable def WignerMaximum.separableBound (n : ℕ) : ℝ :=\n  ((1 + Real.sqrt 3) / 2) ^ n - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an integer $n\\ge 2$ and an $n$-qubit density matrix $\\rho$ that is entangled and satisfies $C_n(\\rho)>B_n$? For the two-qubit case, the same existence question with $n=2$ asks whether $C_2(\\rho)>\\sqrt{3}/2$ is possible.",
+      "id": "strict-exceedance",
+      "lean_fragment": "def WignerMaximum.ExceedsAt (n : ℕ) : Prop :=\n  ∃ ρ : StateMatrix n, WignerMaximum.IsDensity ρ ∧\n    ρ ∉ WignerMaximum.FullySeparable n ∧\n    WignerMaximum.separableBound n < WignerMaximum.distance ρ\n\n/-- Dutta and Tushar, arXiv:2603.20792v4, §8.4(v), printed page 15. -/\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, 2 ≤ n ∧ WignerMaximum.ExceedsAt n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an integer $n\\ge 2$ and an $n$-qubit density matrix $\\rho$ that is entangled and satisfies $C_n(\\rho)>B_n$? For the two-qubit case, the same existence question with $n=2$ asks whether $C_2(\\rho)>\\sqrt{3}/2$ is possible.",
+      "id": "two-qubit-specialization",
+      "lean_fragment": "/-- The existence question at a fixed qubit count. The two-qubit case is `ExceedsAt 2`. -/\ndef WignerMaximum.ExceedsAt (n : ℕ) : Prop :=\n  ∃ ρ : StateMatrix n, WignerMaximum.IsDensity ρ ∧\n    ρ ∉ WignerMaximum.FullySeparable n ∧\n    WignerMaximum.separableBound n < WignerMaximum.distance ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-baaef8b715d94f7cdb2deb53329bc58312a40e54",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the Wootters product Wigner transform and the distance to the convex hull of all pure stabilizer images. It asks for a strict exceedance by an entangled density matrix on at least two qubits.",
+      "credit": "Soumyojyoti Dutta and Tushar formulated the open comparison and proved the fully separable maximum. They also reported numerical tests for two-qubit pure states and a numerical comparison with the three-qubit Hoggar state. The product phase-space construction follows William K. Wootters.",
+      "motivation": "The authors know the exact Wigner distance maximum among fully separable states at each qubit count. They ask whether entanglement can yield a greater distance in the same product frame.",
+      "statement": "Use the fixed Wootters product frame. For each $n\\ge 2$, let $C_n(\\rho)$ be the $\\ell^1$ distance of the Wigner function of an $n$-qubit density matrix $\\rho$ to the convex hull of the Wigner functions of all pure $n$-qubit Pauli stabilizer states. The maximum of $C_n$ among fully separable states is\n$$\nB_n=\\left(\\frac{1+\\sqrt{3}}{2}\\right)^n-1.\n$$\nDoes there exist an integer $n\\ge 2$ and an $n$-qubit density matrix $\\rho$ that is entangled and satisfies $C_n(\\rho)>B_n$? For the two-qubit case, the same existence question with $n=2$ asks whether $C_2(\\rho)>\\sqrt{3}/2$ is possible.",
+      "title": "Can entangled qubit states exceed the fully separable Wigner distance bound?"
+    },
+    "zh": {
+      "contribution": "形式化给出 Wootters 乘积框架的 Wigner 变换和到所有纯稳定子态 Wigner 像的凸包的一范数距离，询问至少两个量子比特的纠缠密度矩阵能否严格超界。",
+      "credit": "Soumyojyoti Dutta 与 Tushar 提出此问题并证明全可分态的最大值。他们还报告两量子比特纯态的数值搜索及三量子比特 Hoggar 态的数值比较。乘积相空间构造采用 William K. Wootters 的方法。",
+      "motivation": "作者已经求出每个量子比特数下全可分态的 Wigner 距离最大值，并询问同一乘积框架下的纠缠态能否超过该值。",
+      "statement": "固定 Wootters 乘积框架。对每个 $n\\ge 2$，记 $C_n(\\rho)$ 为 $n$ 量子比特密度矩阵 $\\rho$ 的 Wigner 函数到所有纯 $n$ 量子比特 Pauli 稳定子态的 Wigner 函数所张成的凸包的 $\\ell^1$ 距离。$C_n$ 在全可分态上的最大值为\n$$\nB_n=\\left(\\frac{1+\\sqrt{3}}{2}\\right)^n-1.\n$$\n是否存在整数 $n\\ge 2$ 和纠缠的 $n$ 量子比特密度矩阵 $\\rho$，使得 $C_n(\\rho)>B_n$？取 $n=2$ 时，相应的存在性问题是能否达到 $C_2(\\rho)>\\sqrt{3}/2$。",
+      "title": "纠缠量子比特态能否超过全可分态的 Wigner 距离上界？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-190629-E02B-EntangledQubitsExceedSeparableWignerDistance",
+  "review_scope": {
+    "boundary_cases": "Two is the first allowed count. Equality is excluded. The free hull contains entangled Pauli stabilizer projectors, and the witness may be mixed.",
+    "correspondence": {
+      "conclusion": "The distance of the witness to the full stabilizer Wigner hull is strictly greater than the known sharp fully separable threshold for that count.",
+      "correspondence": "The finite one-norm infimum is attained on the compact nonempty stabilizer hull. At two qubits the threshold is half the square root of three. The main target quantifies over all admissible counts existentially.",
+      "definitions": "The finite computational basis, Pauli subgroup projectors, ordered Wootters phase-point tensor and full stabilizer Wigner hull implement Sections 2.1, 2.3 and 3.1 through 3.2.",
+      "hypotheses": "The allowed count is at least two. A witness is positive semidefinite, has trace one and lies outside the fully separable convex hull.",
+      "reviewer": "site-review-USAPmIjBRlwLTdsRqijAxIaEZ6yR1Wvv13rNHRA7Hac",
+      "scope": "A witness at any allowed count answers the original question affirmatively. A disproof excludes all allowed counts. The two-qubit specialization has its own source location and is separately answerable.",
+      "source_statement": "Section 8.4, item five, asks whether any entangled state exceeds the exact fully separable maximum at its qubit count in the fixed product frame. The discussion after Corollary 4.11 isolates the two-qubit case."
+    },
+    "dependencies": "The target imports Mathlib and defines the state, frame and distance locally. The paper identifies the numerical threshold with the fully separable maximum and supplies the original question.",
+    "domains": "All density matrices on tensor powers of a complex two-dimensional space are allowed. Each Wigner vector has one real coordinate for every tuple of binary phase-point pairs.",
+    "nonvacuity": "A computational basis stabilizer makes the free set nonempty. Bell projectors show the entanglement domain is nonempty. The source supplies an attainable fully separable bound in each dimension.",
+    "preparer": "site-publication-baaef8b715d94f7cdb2deb53329bc58312a40e54",
+    "reviewer": "site-review-USAPmIjBRlwLTdsRqijAxIaEZ6yR1Wvv13rNHRA7Hac",
+    "source_sha256": "a63a7ccefab163c2dc6fba4a61416f3099bf7fb799d3cfa1b541140e8ded84b8",
+    "target_digest": "28e7ad49022cea504e8fdbea4fbbdf66dfe0fab05fb37f67492d2482ffd523ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Soumyojyoti Dutta",
+      "Tushar"
+    ],
+    "locator": "arXiv:2603.20792v4, printed page 15, Section 8.4, item (v), the question following the fully separable maxima.",
+    "path": "README.md",
+    "prior_credit": "Dutta and Tushar defined the Wigner distance to the full stabilizer polytope and proved the fully separable maximum at every qubit count. They report numerical optimization over two-qubit pure states and a three-qubit comparison with the Hoggar state.",
+    "revision": "baaef8b715d94f7cdb2deb53329bc58312a40e54",
+    "sha256": "a63a7ccefab163c2dc6fba4a61416f3099bf7fb799d3cfa1b541140e8ded84b8"
+  },
+  "source_digest": "a63a7ccefab163c2dc6fba4a61416f3099bf7fb799d3cfa1b541140e8ded84b8",
+  "sources": {
+    "README.md": {
+      "sha256": "a63a7ccefab163c2dc6fba4a61416f3099bf7fb799d3cfa1b541140e8ded84b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\nabbrev WignerMaximum.BasisIndex (n : ℕ) := Fin n → Fin 2\nabbrev WignerMaximum.QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\nabbrev WignerMaximum.StateMatrix (n : ℕ) :=\n  Matrix (WignerMaximum.BasisIndex n) (WignerMaximum.BasisIndex n) ℂ\nabbrev WignerMaximum.PhasePoint := Fin 2 × Fin 2\n\nopen WignerMaximum (BasisIndex QubitMatrix StateMatrix PhasePoint)\n\ndef WignerMaximum.IsDensity {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : Matrix ι ι ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- Entries of an ordered tensor product in the computational basis. -/\nnoncomputable def WignerMaximum.tensor {n : ℕ} (factors : Fin n → QubitMatrix) : StateMatrix n :=\n  fun x y => ∏ k : Fin n, factors k (x k) (y k)\n\ndef WignerMaximum.FullySeparable (n : ℕ) : Set (StateMatrix n) :=\n  convexHull ℝ {ρ | ∃ factors : Fin n → QubitMatrix,\n    (∀ k, WignerMaximum.IsDensity (factors k)) ∧ ρ = WignerMaximum.tensor factors}\n\ninductive WignerMaximum.Pauli\n  | I | X | Y | Z\n\ndef WignerMaximum.pauliX : QubitMatrix := !![0, 1; 1, 0]\ndef WignerMaximum.pauliZ : QubitMatrix := !![1, 0; 0, -1]\n\nnoncomputable def WignerMaximum.pauliMatrix : WignerMaximum.Pauli → QubitMatrix\n  | .I => 1\n  | .X => WignerMaximum.pauliX\n  | .Y => Complex.I • (WignerMaximum.pauliX * WignerMaximum.pauliZ)\n  | .Z => WignerMaximum.pauliZ\n\ndef WignerMaximum.pauliGroup (n : ℕ) : Set (StateMatrix n) :=\n  {P | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ),\n    ∃ word : Fin n → WignerMaximum.Pauli,\n      P = c • WignerMaximum.tensor (fun k => WignerMaximum.pauliMatrix (word k))}\n\n/-- Normalized projectors onto the common positive-one eigenlines. -/\ndef WignerMaximum.Stab (n : ℕ) : Set (StateMatrix n) :=\n  {ρ | ∃ (S : Subgroup (Matrix.unitaryGroup (BasisIndex n) ℂ)) (ψ : BasisIndex n → ℂ),\n    (∀ g : S, (g.val.val : StateMatrix n) ∈ WignerMaximum.pauliGroup n) ∧\n    Nat.card S = 2 ^ n ∧\n    (∀ g h : S, g * h = h * g) ∧\n    (∑ i, ‖ψ i‖ ^ 2) = 1 ∧\n    (∀ v : BasisIndex n → ℂ,\n      (∀ g : S, Matrix.mulVec (g.val.val : StateMatrix n) v = v) ↔\n        ∃ c : ℂ, v = c • ψ) ∧\n    ρ = Matrix.vecMulVec ψ (star ψ)}\n\nnoncomputable def WignerMaximum.phasePoint (a : PhasePoint) : QubitMatrix :=\n  (1 / 2 : ℂ) • (1 + ((-1 : ℂ) ^ (a.2 : ℕ)) • WignerMaximum.pauliMatrix .X +\n    ((-1 : ℂ) ^ ((a.1 : ℕ) + (a.2 : ℕ))) • WignerMaximum.pauliMatrix .Y +\n    ((-1 : ℂ) ^ (a.1 : ℕ)) • WignerMaximum.pauliMatrix .Z)\n\nnoncomputable def WignerMaximum.Wigner {n : ℕ} (ρ : StateMatrix n)\n    (α : Fin n → PhasePoint) : ℝ :=\n  (ρ * WignerMaximum.tensor (fun k => WignerMaximum.phasePoint (α k))).trace.re /\n    (2 : ℝ) ^ n\n\ndef WignerMaximum.Wfree (n : ℕ) : Set ((Fin n → PhasePoint) → ℝ) :=\n  convexHull ℝ (WignerMaximum.Wigner '' WignerMaximum.Stab n)\n\nnoncomputable def WignerMaximum.distance {n : ℕ} (ρ : StateMatrix n) : ℝ :=\n  Metric.infDist (WithLp.toLp 1 (WignerMaximum.Wigner ρ))\n    (WithLp.toLp 1 '' WignerMaximum.Wfree n)\n\nnoncomputable def WignerMaximum.separableBound (n : ℕ) : ℝ :=\n  ((1 + Real.sqrt 3) / 2) ^ n - 1\n\n/-- The existence question at a fixed qubit count. The two-qubit case is `ExceedsAt 2`. -/\ndef WignerMaximum.ExceedsAt (n : ℕ) : Prop :=\n  ∃ ρ : StateMatrix n, WignerMaximum.IsDensity ρ ∧\n    ρ ∉ WignerMaximum.FullySeparable n ∧\n    WignerMaximum.separableBound n < WignerMaximum.distance ρ\n\n/-- Dutta and Tushar, arXiv:2603.20792v4, §8.4(v), printed page 15. -/\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, 2 ≤ n ∧ WignerMaximum.ExceedsAt n\n",
+    "state": "preparing",
+    "target_digest": "28e7ad49022cea504e8fdbea4fbbdf66dfe0fab05fb37f67492d2482ffd523ec"
+  },
+  "target_id": "proposition"
+}
