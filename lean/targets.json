@@ -24,6 +24,30 @@
           "value": "判定全可分态的精确最大值是否在所有量子比特数下都等于 Wigner 距离的全局最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "Two is the first allowed count. Equality is excluded. The free hull contains entangled Pauli stabilizer projectors, and the witness may be mixed.",
+        "correspondence": {
+          "conclusion": "The distance of the witness to the full stabilizer Wigner hull is strictly greater than the known sharp fully separable threshold for that count.",
+          "correspondence": "The finite one-norm infimum is attained on the compact nonempty stabilizer hull. At two qubits the threshold is half the square root of three. The main target quantifies over all admissible counts existentially.",
+          "definitions": "The finite computational basis, Pauli subgroup projectors, ordered Wootters phase-point tensor and full stabilizer Wigner hull implement Sections 2.1, 2.3 and 3.1 through 3.2.",
+          "hypotheses": "The allowed count is at least two. A witness is positive semidefinite, has trace one and lies outside the fully separable convex hull.",
+          "reviewer": "site-review-USAPmIjBRlwLTdsRqijAxIaEZ6yR1Wvv13rNHRA7Hac",
+          "scope": "A witness at any allowed count answers the original question affirmatively. A disproof excludes all allowed counts. The two-qubit specialization has its own source location and is separately answerable.",
+          "source_statement": "Section 8.4, item five, asks whether any entangled state exceeds the exact fully separable maximum at its qubit count in the fixed product frame. The discussion after Corollary 4.11 isolates the two-qubit case."
+        },
+        "dependencies": "The target imports Mathlib and defines the state, frame and distance locally. The paper identifies the numerical threshold with the fully separable maximum and supplies the original question.",
+        "domains": "All density matrices on tensor powers of a complex two-dimensional space are allowed. Each Wigner vector has one real coordinate for every tuple of binary phase-point pairs.",
+        "evidence": {
+          "audit_sha256": "946583a3c444c5ed431d38fe8cf54fc1f52d9297cae2ad58a3e148d9975d9f7f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "472b845b296ae8a20b0db1ab8b3ca5adadd84a7ab1c65fdb492f089f26eaaa89"
+        },
+        "nonvacuity": "A computational basis stabilizer makes the free set nonempty. Bell projectors show the entanglement domain is nonempty. The source supplies an attainable fully separable bound in each dimension.",
+        "preparer": "site-publication-baaef8b715d94f7cdb2deb53329bc58312a40e54",
+        "reviewer": "site-review-USAPmIjBRlwLTdsRqijAxIaEZ6yR1Wvv13rNHRA7Hac",
+        "source_sha256": "a63a7ccefab163c2dc6fba4a61416f3099bf7fb799d3cfa1b541140e8ded84b8",
+        "target_digest": "28e7ad49022cea504e8fdbea4fbbdf66dfe0fab05fb37f67492d2482ffd523ec"
+      },
       "source": {
         "authors": [
           "Soumyojyoti Dutta",
@@ -35,7 +59,7 @@
         "revision": "baaef8b715d94f7cdb2deb53329bc58312a40e54",
         "sha256": "a63a7ccefab163c2dc6fba4a61416f3099bf7fb799d3cfa1b541140e8ded84b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28e7ad49022cea504e8fdbea4fbbdf66dfe0fab05fb37f67492d2482ffd523ec"
     }
   }
