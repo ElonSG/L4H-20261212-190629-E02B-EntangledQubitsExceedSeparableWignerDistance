@@ -32,8 +32,8 @@
         "locator": "arXiv:2603.20792v4, printed page 15, Section 8.4, item (v), the question following the fully separable maxima.",
         "path": "README.md",
         "prior_credit": "Dutta and Tushar defined the Wigner distance to the full stabilizer polytope and proved the fully separable maximum at every qubit count. They report numerical optimization over two-qubit pure states and a three-qubit comparison with the Hoggar state.",
-        "revision": "c17683d244c376dfb307017cb1f3717de4e2958e",
-        "sha256": "4c756adb8bc9dc9b226f4ff4aff44816418c3d23a204d4d63b2cddb0e0d4201f"
+        "revision": "baaef8b715d94f7cdb2deb53329bc58312a40e54",
+        "sha256": "a63a7ccefab163c2dc6fba4a61416f3099bf7fb799d3cfa1b541140e8ded84b8"
       },
       "state": "preparing",
       "target_digest": "28e7ad49022cea504e8fdbea4fbbdf66dfe0fab05fb37f67492d2482ffd523ec"
