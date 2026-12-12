@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-190629-E02B-EntangledQubitsExceedSeparableWignerDistance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Use the fixed Wootters product frame. For each $n\\ge 2$, let $C_n(\\rho)$ be the $\\ell^1$ distance of the Wigner function of an $n$-qubit density matrix $\\rho$ to the convex hull of the Wigner functions of all pure $n$-qubit Pauli stabilizer states. The maximum of $C_n$ among fully separable states is\n$$\nB_n=\\left(\\frac{1+\\sqrt{3}}{2}\\right)^n-1.\n$$\nDoes there exist an integer $n\\ge 2$ and an $n$-qubit density matrix $\\rho$ that is entangled and satisfies $C_n(\\rho)>B_n$? For the two-qubit case, the same existence question with $n=2$ asks whether $C_2(\\rho)>\\sqrt{3}/2$ is possible.",
+          "title": "Can entangled qubit states exceed the fully separable Wigner distance bound?",
+          "value": "Decides whether the exact fully separable maximum is also the global Wigner distance maximum at every qubit count."
+        },
+        "zh": {
+          "statement": "固定 Wootters 乘积框架。对每个 $n\\ge 2$，记 $C_n(\\rho)$ 为 $n$ 量子比特密度矩阵 $\\rho$ 的 Wigner 函数到所有纯 $n$ 量子比特 Pauli 稳定子态的 Wigner 函数所张成的凸包的 $\\ell^1$ 距离。$C_n$ 在全可分态上的最大值为\n$$\nB_n=\\left(\\frac{1+\\sqrt{3}}{2}\\right)^n-1.\n$$\n是否存在整数 $n\\ge 2$ 和纠缠的 $n$ 量子比特密度矩阵 $\\rho$，使得 $C_n(\\rho)>B_n$？取 $n=2$ 时，相应的存在性问题是能否达到 $C_2(\\rho)>\\sqrt{3}/2$。",
+          "title": "纠缠量子比特态能否超过全可分态的 Wigner 距离上界？",
+          "value": "判定全可分态的精确最大值是否在所有量子比特数下都等于 Wigner 距离的全局最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Soumyojyoti Dutta",
+          "Tushar"
+        ],
+        "locator": "arXiv:2603.20792v4, printed page 15, Section 8.4, item (v), the question following the fully separable maxima.",
+        "path": "README.md",
+        "prior_credit": "Dutta and Tushar defined the Wigner distance to the full stabilizer polytope and proved the fully separable maximum at every qubit count. They report numerical optimization over two-qubit pure states and a three-qubit comparison with the Hoggar state.",
+        "revision": "c17683d244c376dfb307017cb1f3717de4e2958e",
+        "sha256": "4c756adb8bc9dc9b226f4ff4aff44816418c3d23a204d4d63b2cddb0e0d4201f"
+      },
+      "state": "preparing",
+      "target_digest": "28e7ad49022cea504e8fdbea4fbbdf66dfe0fab05fb37f67492d2482ffd523ec"
+    }
+  }
 }
